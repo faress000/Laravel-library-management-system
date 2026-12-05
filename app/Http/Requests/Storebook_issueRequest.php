@@ -24,8 +24,15 @@ class Storebook_issueRequest extends FormRequest
     public function rules()
     {
         return [
-            'student_id' => "required",
-            'book_id' => "required",
+            'student_id' => 'required|integer|exists:students,id',
+            'book_id' => ['required', 'integer', 'exists:books,id'],
+        ];
+    }
+
+    public function messages()
+    {
+        return [
+            'book_id.exists' => 'The selected book does not exist.',
         ];
     }
 }
