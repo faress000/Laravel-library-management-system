@@ -1,0 +1,1 @@
+seeded: 1000 books, 500 students, 3000 loans -> /workspaces/Laravel-library-management-system/database/perf.sqlite

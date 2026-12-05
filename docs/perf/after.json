@@ -1,0 +1,71 @@
+{
+    "label": "after",
+    "php": "8.4.27",
+    "iterations": 15,
+    "git": "586ba55",
+    "pages": [
+        {
+            "page": "GET /dashboard",
+            "status": 200,
+            "queries": 1,
+            "median_ms": 2.18,
+            "p90_ms": 2.38,
+            "peak_mem_mb": 22,
+            "html_kb": 6.1
+        },
+        {
+            "page": "GET /books",
+            "status": 200,
+            "queries": 5,
+            "median_ms": 5.5,
+            "p90_ms": 5.72,
+            "peak_mem_mb": 22,
+            "html_kb": 14.6
+        },
+        {
+            "page": "GET /book_issue",
+            "status": 200,
+            "queries": 4,
+            "median_ms": 5.93,
+            "p90_ms": 6.32,
+            "peak_mem_mb": 22,
+            "html_kb": 15.4
+        },
+        {
+            "page": "GET /students",
+            "status": 200,
+            "queries": 2,
+            "median_ms": 4.04,
+            "p90_ms": 4.3,
+            "peak_mem_mb": 22,
+            "html_kb": 16.9
+        },
+        {
+            "page": "GET /reports/not-returned",
+            "status": 200,
+            "queries": 3,
+            "median_ms": 290.24,
+            "p90_ms": 351.14,
+            "peak_mem_mb": 96,
+            "html_kb": 718.8
+        },
+        {
+            "page": "POST /reports/Date-Wise",
+            "status": 200,
+            "queries": 3,
+            "median_ms": 7.25,
+            "p90_ms": 7.84,
+            "peak_mem_mb": 24,
+            "html_kb": 13.9
+        },
+        {
+            "page": "POST /reports/monthly-Wise",
+            "status": 200,
+            "queries": 3,
+            "median_ms": 96.09,
+            "p90_ms": 104.44,
+            "peak_mem_mb": 58,
+            "html_kb": 243
+        }
+    ]
+}

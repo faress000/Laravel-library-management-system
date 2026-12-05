@@ -1,0 +1,37 @@
+./composer.json has been updated
+Running composer update livewire/livewire
+Loading composer repositories with package information
+Updating dependencies
+Lock file operations: 0 installs, 0 updates, 1 removal
+  - Removing livewire/livewire (v2.12.6)
+Writing lock file
+Installing dependencies from lock file (including require-dev)
+Package operations: 0 installs, 0 updates, 1 removal
+  - Removing livewire/livewire (v2.12.6)
+Package fruitcake/laravel-cors is abandoned, you should avoid using it. No replacement was suggested.
+Package swiftmailer/swiftmailer is abandoned, you should avoid using it. Use symfony/mailer instead.
+Generating optimized autoload files
+> Illuminate\Foundation\ComposerScripts::postAutoloadDump
+Deprecation Notice: Opis\Closure\unserialize(): Implicitly marking parameter $options as nullable is deprecated, the explicit nullable type must be used instead in /workspaces/Laravel-library-management-system/vendor/opis/closure/functions.php:32
+More deprecation notices were hidden, run again with `-v` to show them.
+> @php artisan package:discover --ansi
+PHP Deprecated:  Monolog\Logger::addRecord(): Implicitly marking parameter $datetime as nullable is deprecated, the explicit nullable type must be used instead in /workspaces/Laravel-library-management-system/vendor/monolog/monolog/src/Monolog/Logger.php on line 340
+PHP Deprecated:  Illuminate\Log\Logger::__construct(): Implicitly marking parameter $dispatcher as nullable is deprecated, the explicit nullable type must be used instead in /workspaces/Laravel-library-management-system/vendor/laravel/framework/src/Illuminate/Log/Logger.php on line 43
+Discovered Package: [32mfacade/ignition[39m
+Discovered Package: [32mfruitcake/laravel-cors[39m
+Discovered Package: [32mlaravel/sail[39m
+Discovered Package: [32mlaravel/sanctum[39m
+Discovered Package: [32mlaravel/tinker[39m
+Discovered Package: [32mnesbot/carbon[39m
+Discovered Package: [32mnunomaduro/collision[39m
+[32mPackage manifest generated successfully.[39m
+78 packages you are using are looking for funding.
+Use the `composer fund` command to find out more!
+> @php artisan vendor:publish --tag=laravel-assets --ansi --force
+PHP Deprecated:  Monolog\Logger::addRecord(): Implicitly marking parameter $datetime as nullable is deprecated, the explicit nullable type must be used instead in /workspaces/Laravel-library-management-system/vendor/monolog/monolog/src/Monolog/Logger.php on line 340
+PHP Deprecated:  Illuminate\Log\Logger::__construct(): Implicitly marking parameter $dispatcher as nullable is deprecated, the explicit nullable type must be used instead in /workspaces/Laravel-library-management-system/vendor/laravel/framework/src/Illuminate/Log/Logger.php on line 43
+[33mNo publishable resources for tag [laravel-assets].[39m
+[32mPublishing complete.[39m
+Found 84 security vulnerability advisories affecting 15 packages.
+Run "composer audit" for a full list of advisories.
+rm=0

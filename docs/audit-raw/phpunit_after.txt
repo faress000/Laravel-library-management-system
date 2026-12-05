@@ -1,0 +1,53 @@
+PHPUnit 9.6.16 by Sebastian Bergmann and contributors.
+
+Example (Tests\Unit\Example)
+ ✔ Example
+
+Indexes (Tests\Feature\Database\Indexes)
+ ✔ Report filter columns are indexed
+
+Query Count (Tests\Feature\Database\QueryCount)
+ ✔ List pages use a constant number of queries
+
+Example (Tests\Feature\Example)
+ ✔ Example
+
+Book Issue (Tests\Feature\Functional\BookIssue)
+ ✔ Issuing an available book marks it unavailable
+ ✔ An already issued book cannot be issued again
+ ✔ Issue with unknown student or book is a validation error
+ ✔ No fine when book is not overdue
+ ✔ Fine is days overdue times daily fine
+ ✔ Returning a book makes it available again
+ ✔ Not returned report excludes returned books
+
+Pages Smoke (Tests\Feature\Functional\PagesSmoke)
+ ✔ Guest is redirected away from protected pages
+ ✔ All screens render for librarian
+
+Robustness (Tests\Feature\Functional\Robustness)
+ ✔ Actions on missing records return 404
+ ✔ Author can be saved without changing its name
+ ✔ Duplicate author name is rejected on create
+ ✔ Book requires existing foreign keys
+ ✔ Settings must be positive integers
+ ✔ Deleting a book with history is refused gracefully
+
+Authentication (Tests\Feature\Security\Authentication)
+ ✔ Valid credentials log in
+ ✔ Invalid credentials are rejected
+ ✔ Session id is regenerated on login
+ ✔ Login is throttled after five failed attempts
+ ✔ New password must be at least 8 characters
+
+Mass Assignment (Tests\Feature\Security\MassAssignment)
+ ✔ Models use explicit fillable
+
+Student Data (Tests\Feature\Security\StudentData)
+ ✔ Show returns the requested student
+ ✔ Show unknown student is 404 not 500
+ ✔ Student modal builds dom with text not html
+
+Time: 00:02.701, Memory: 40.00 MB
+
+OK (28 tests, 123 assertions)

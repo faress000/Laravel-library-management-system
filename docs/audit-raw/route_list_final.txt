@@ -1,0 +1,109 @@
+PHP Deprecated:  Monolog\Logger::addRecord(): Implicitly marking parameter $datetime as nullable is deprecated, the explicit nullable type must be used instead in /workspaces/Laravel-library-management-system/vendor/monolog/monolog/src/Monolog/Logger.php on line 340
+PHP Deprecated:  Illuminate\Log\Logger::__construct(): Implicitly marking parameter $dispatcher as nullable is deprecated, the explicit nullable type must be used instead in /workspaces/Laravel-library-management-system/vendor/laravel/framework/src/Illuminate/Log/Logger.php on line 43
++--------+----------+----------------------------+-----------------------------+-------------------------------------------------------------------+---------------------------------------------+
+| Domain | Method   | URI                        | Name                        | Action                                                            | Middleware                                  |
++--------+----------+----------------------------+-----------------------------+-------------------------------------------------------------------+---------------------------------------------+
+|        | GET|HEAD | /                          |                             | Closure                                                           | web                                         |
+|        |          |                            |                             |                                                                   | App\Http\Middleware\RedirectIfAuthenticated |
+|        | POST     | /                          | login                       | App\Http\Controllers\auth\LoginController@login                   | web                                         |
+|        | GET|HEAD | api/user                   |                             | Closure                                                           | api                                         |
+|        |          |                            |                             |                                                                   | App\Http\Middleware\Authenticate:sanctum    |
+|        | GET|HEAD | authors                    | authors                     | App\Http\Controllers\AutherController@index                       | web                                         |
+|        |          |                            |                             |                                                                   | App\Http\Middleware\Authenticate            |
+|        | GET|HEAD | authors/create             | authors.create              | App\Http\Controllers\AutherController@create                      | web                                         |
+|        |          |                            |                             |                                                                   | App\Http\Middleware\Authenticate            |
+|        | POST     | authors/create             | authors.store               | App\Http\Controllers\AutherController@store                       | web                                         |
+|        |          |                            |                             |                                                                   | App\Http\Middleware\Authenticate            |
+|        | POST     | authors/delete/{id}        | authors.destroy             | App\Http\Controllers\AutherController@destroy                     | web                                         |
+|        |          |                            |                             |                                                                   | App\Http\Middleware\Authenticate            |
+|        | GET|HEAD | authors/edit/{auther}      | authors.edit                | App\Http\Controllers\AutherController@edit                        | web                                         |
+|        |          |                            |                             |                                                                   | App\Http\Middleware\Authenticate            |
+|        | POST     | authors/update/{id}        | authors.update              | App\Http\Controllers\AutherController@update                      | web                                         |
+|        |          |                            |                             |                                                                   | App\Http\Middleware\Authenticate            |
+|        | GET|HEAD | book-issue/create          | book_issue.create           | App\Http\Controllers\BookIssueController@create                   | web                                         |
+|        |          |                            |                             |                                                                   | App\Http\Middleware\Authenticate            |
+|        | POST     | book-issue/create          | book_issue.store            | App\Http\Controllers\BookIssueController@store                    | web                                         |
+|        |          |                            |                             |                                                                   | App\Http\Middleware\Authenticate            |
+|        | POST     | book-issue/delete/{id}     | book_issue.destroy          | App\Http\Controllers\BookIssueController@destroy                  | web                                         |
+|        |          |                            |                             |                                                                   | App\Http\Middleware\Authenticate            |
+|        | GET|HEAD | book-issue/edit/{id}       | book_issue.edit             | App\Http\Controllers\BookIssueController@edit                     | web                                         |
+|        |          |                            |                             |                                                                   | App\Http\Middleware\Authenticate            |
+|        | POST     | book-issue/update/{id}     | book_issue.update           | App\Http\Controllers\BookIssueController@update                   | web                                         |
+|        |          |                            |                             |                                                                   | App\Http\Middleware\Authenticate            |
+|        | GET|HEAD | book/create                | book.create                 | App\Http\Controllers\BookController@create                        | web                                         |
+|        |          |                            |                             |                                                                   | App\Http\Middleware\Authenticate            |
+|        | POST     | book/create                | book.store                  | App\Http\Controllers\BookController@store                         | web                                         |
+|        |          |                            |                             |                                                                   | App\Http\Middleware\Authenticate            |
+|        | POST     | book/delete/{id}           | book.destroy                | App\Http\Controllers\BookController@destroy                       | web                                         |
+|        |          |                            |                             |                                                                   | App\Http\Middleware\Authenticate            |
+|        | GET|HEAD | book/edit/{book}           | book.edit                   | App\Http\Controllers\BookController@edit                          | web                                         |
+|        |          |                            |                             |                                                                   | App\Http\Middleware\Authenticate            |
+|        | POST     | book/update/{id}           | book.update                 | App\Http\Controllers\BookController@update                        | web                                         |
+|        |          |                            |                             |                                                                   | App\Http\Middleware\Authenticate            |
+|        | GET|HEAD | book_issue                 | book_issued                 | App\Http\Controllers\BookIssueController@index                    | web                                         |
+|        |          |                            |                             |                                                                   | App\Http\Middleware\Authenticate            |
+|        | GET|HEAD | books                      | books                       | App\Http\Controllers\BookController@index                         | web                                         |
+|        |          |                            |                             |                                                                   | App\Http\Middleware\Authenticate            |
+|        | GET|HEAD | categories                 | categories                  | App\Http\Controllers\CategoryController@index                     | web                                         |
+|        |          |                            |                             |                                                                   | App\Http\Middleware\Authenticate            |
+|        | GET|HEAD | category/create            | category.create             | App\Http\Controllers\CategoryController@create                    | web                                         |
+|        |          |                            |                             |                                                                   | App\Http\Middleware\Authenticate            |
+|        | POST     | category/create            | category.store              | App\Http\Controllers\CategoryController@store                     | web                                         |
+|        |          |                            |                             |                                                                   | App\Http\Middleware\Authenticate            |
+|        | POST     | category/delete/{id}       | category.destroy            | App\Http\Controllers\CategoryController@destroy                   | web                                         |
+|        |          |                            |                             |                                                                   | App\Http\Middleware\Authenticate            |
+|        | GET|HEAD | category/edit/{category}   | category.edit               | App\Http\Controllers\CategoryController@edit                      | web                                         |
+|        |          |                            |                             |                                                                   | App\Http\Middleware\Authenticate            |
+|        | POST     | category/update/{id}       | category.update             | App\Http\Controllers\CategoryController@update                    | web                                         |
+|        |          |                            |                             |                                                                   | App\Http\Middleware\Authenticate            |
+|        | GET|HEAD | change-password            | change_password_view        | App\Http\Controllers\dashboardController@change_password_view     | web                                         |
+|        |          |                            |                             |                                                                   | App\Http\Middleware\Authenticate            |
+|        | POST     | change-password            | change_password             | App\Http\Controllers\dashboardController@change_password          | web                                         |
+|        |          |                            |                             |                                                                   | App\Http\Middleware\Authenticate            |
+|        | GET|HEAD | dashboard                  | dashboard                   | App\Http\Controllers\dashboardController@index                    | web                                         |
+|        |          |                            |                             |                                                                   | App\Http\Middleware\Authenticate            |
+|        | POST     | logout                     | logout                      | App\Http\Controllers\auth\LoginController@logout                  | web                                         |
+|        | GET|HEAD | publisher/create           | publisher.create            | App\Http\Controllers\PublisherController@create                   | web                                         |
+|        |          |                            |                             |                                                                   | App\Http\Middleware\Authenticate            |
+|        | POST     | publisher/create           | publisher.store             | App\Http\Controllers\PublisherController@store                    | web                                         |
+|        |          |                            |                             |                                                                   | App\Http\Middleware\Authenticate            |
+|        | POST     | publisher/delete/{id}      | publisher.destroy           | App\Http\Controllers\PublisherController@destroy                  | web                                         |
+|        |          |                            |                             |                                                                   | App\Http\Middleware\Authenticate            |
+|        | GET|HEAD | publisher/edit/{publisher} | publisher.edit              | App\Http\Controllers\PublisherController@edit                     | web                                         |
+|        |          |                            |                             |                                                                   | App\Http\Middleware\Authenticate            |
+|        | POST     | publisher/update/{id}      | publisher.update            | App\Http\Controllers\PublisherController@update                   | web                                         |
+|        |          |                            |                             |                                                                   | App\Http\Middleware\Authenticate            |
+|        | GET|HEAD | publishers                 | publishers                  | App\Http\Controllers\PublisherController@index                    | web                                         |
+|        |          |                            |                             |                                                                   | App\Http\Middleware\Authenticate            |
+|        | GET|HEAD | reports                    | reports                     | App\Http\Controllers\ReportsController@index                      | web                                         |
+|        |          |                            |                             |                                                                   | App\Http\Middleware\Authenticate            |
+|        | GET|HEAD | reports/Date-Wise          | reports.date_wise           | App\Http\Controllers\ReportsController@date_wise                  | web                                         |
+|        |          |                            |                             |                                                                   | App\Http\Middleware\Authenticate            |
+|        | POST     | reports/Date-Wise          | reports.date_wise_generate  | App\Http\Controllers\ReportsController@generate_date_wise_report  | web                                         |
+|        |          |                            |                             |                                                                   | App\Http\Middleware\Authenticate            |
+|        | GET|HEAD | reports/monthly-Wise       | reports.month_wise          | App\Http\Controllers\ReportsController@month_wise                 | web                                         |
+|        |          |                            |                             |                                                                   | App\Http\Middleware\Authenticate            |
+|        | POST     | reports/monthly-Wise       | reports.month_wise_generate | App\Http\Controllers\ReportsController@generate_month_wise_report | web                                         |
+|        |          |                            |                             |                                                                   | App\Http\Middleware\Authenticate            |
+|        | GET|HEAD | reports/not-returned       | reports.not_returned        | App\Http\Controllers\ReportsController@not_returned               | web                                         |
+|        |          |                            |                             |                                                                   | App\Http\Middleware\Authenticate            |
+|        | GET|HEAD | sanctum/csrf-cookie        |                             | Laravel\Sanctum\Http\Controllers\CsrfCookieController@show        | web                                         |
+|        | GET|HEAD | settings                   | settings                    | App\Http\Controllers\SettingsController@index                     | web                                         |
+|        |          |                            |                             |                                                                   | App\Http\Middleware\Authenticate            |
+|        | POST     | settings                   | settings                    | App\Http\Controllers\SettingsController@update                    | web                                         |
+|        |          |                            |                             |                                                                   | App\Http\Middleware\Authenticate            |
+|        | GET|HEAD | student/create             | student.create              | App\Http\Controllers\StudentController@create                     | web                                         |
+|        |          |                            |                             |                                                                   | App\Http\Middleware\Authenticate            |
+|        | POST     | student/create             | student.store               | App\Http\Controllers\StudentController@store                      | web                                         |
+|        |          |                            |                             |                                                                   | App\Http\Middleware\Authenticate            |
+|        | POST     | student/delete/{id}        | student.destroy             | App\Http\Controllers\StudentController@destroy                    | web                                         |
+|        |          |                            |                             |                                                                   | App\Http\Middleware\Authenticate            |
+|        | GET|HEAD | student/edit/{student}     | student.edit                | App\Http\Controllers\StudentController@edit                       | web                                         |
+|        |          |                            |                             |                                                                   | App\Http\Middleware\Authenticate            |
+|        | GET|HEAD | student/show/{id}          | student.show                | App\Http\Controllers\StudentController@show                       | web                                         |
+|        |          |                            |                             |                                                                   | App\Http\Middleware\Authenticate            |
+|        | POST     | student/update/{id}        | student.update              | App\Http\Controllers\StudentController@update                     | web                                         |
+|        |          |                            |                             |                                                                   | App\Http\Middleware\Authenticate            |
+|        | GET|HEAD | students                   | students                    | App\Http\Controllers\StudentController@index                      | web                                         |
+|        |          |                            |                             |                                                                   | App\Http\Middleware\Authenticate            |
++--------+----------+----------------------------+-----------------------------+-------------------------------------------------------------------+---------------------------------------------+

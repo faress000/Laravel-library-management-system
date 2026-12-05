@@ -1,0 +1,102 @@
+=== Security Audit ===
+Directory: /tmp/tmp.P0M0Be6yt7
+Scanning: src
+
+=== Checking for Hardcoded Secrets ===
+✅ No obvious hardcoded secrets detected
+
+=== Checking for SQL Injection Patterns ===
+✅ No obvious SQL injection patterns detected
+
+=== Checking for XXE Vulnerabilities ===
+✅ No XML parsing detected
+
+=== Checking for Command Injection ===
+✅ No obvious command injection patterns detected
+
+=== Checking for Dangerous Functions ===
+✅ No obviously dangerous functions detected
+
+=== Checking for File Inclusion Vulnerabilities ===
+✅ No obvious file inclusion vulnerabilities
+
+=== Checking for XSS Patterns ===
+✅ No obvious XSS patterns detected
+
+=== Checking for Insecure Password Hashing ===
+✅ No insecure password hashing detected
+
+=== Checking for Insecure Randomness ===
+✅ No insecure random functions detected
+
+=== Checking for Path Traversal ===
+✅ No obvious path traversal patterns detected
+
+=== Checking for Information Disclosure ===
+✅ No phpinfo() exposure detected
+
+=== Checking for strict_types Declaration ===
+⚠️  Only 0/145 PHP files (0%) use declare(strict_types=1)
+
+=== Checking Dependencies ===
+⚠️  Vulnerable dependencies found:
+Found 85 security vulnerability advisories affecting 16 packages:
++-------------------+----------------------------------------------------------------------------------+
+| Package           | guzzlehttp/guzzle                                                                |
+| Severity          | high                                                                             |
+| Advisory ID       | PKSA-gcrk-3vtt-1r14                                                              |
+| CVE               | CVE-2026-69246                                                                   |
+| Title             | Guzzle: Noncanonical host can bypass host-based checks                           |
+| URL               | https://github.com/advisories/GHSA-v5mv-p594-2x33                                |
+| Affected versions | >=8.0.0,<8.0.1|<7.15.2                                                           |
+| Reported at       | 2026-08-03T21:07:26+00:00                                                        |
++-------------------+----------------------------------------------------------------------------------+
++-------------------+----------------------------------------------------------------------------------+
+| Package           | guzzlehttp/guzzle                                                                |
+| Severity          | medium                                                                           |
+| Advisory ID       | PKSA-cnw1-2ytm-cgr8                                                              |
+| CVE               | CVE-2026-69245                                                                   |
+| Title             | Guzzle: Noncanonical cookie domain keeps subdomain scope                         |
+| URL               | https://github.com/advisories/GHSA-f7vp-7xgx-4w4r                                |
+| Affected versions | >=8.0.0,<8.0.1|<7.15.2                                                           |
+
+=== Checking Security Headers ===
+⚠️  No security headers configuration detected
+
+=== Checking CSRF Protection ===
+✅ CSRF protection references found (32 occurrences)
+
+=== Checking for SSRF Patterns ===
+✅ No obvious SSRF patterns detected
+
+=== Checking for IDOR Patterns ===
+✅ No obvious IDOR patterns detected
+
+=== Checking for Type Juggling ===
+✅ No obvious type juggling patterns detected
+
+=== Checking for PHAR Deserialization ===
+✅ No phar:// usage detected
+
+=== Checking for Email Header Injection ===
+✅ No email header injection patterns detected
+
+=== Checking for LDAP Injection ===
+✅ No LDAP injection patterns detected
+
+=== Checking for Insecure Token Generation ===
+✅ No insecure token generation detected
+
+=== Checking for Session Fixation ===
+✅ No session fixation patterns detected
+
+=== Checking for Log Injection ===
+✅ No log injection patterns detected
+
+=== Checking Cookie Security ===
+✅ No direct setcookie() calls
+
+=== Summary ===
+Errors: 0
+Warnings: 3
+✅ Security audit PASSED
