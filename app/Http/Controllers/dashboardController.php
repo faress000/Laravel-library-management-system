@@ -3,28 +3,23 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\changePasswordRequest;
-use App\Models\auther;
-use App\Models\book;
-use App\Models\book_issue;
-use App\Models\category;
-use App\Models\publisher;
-use App\Models\student;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 
 class dashboardController extends Controller
 {
     public function index()
     {
-        return view('dashboard', [
-            'authors' => auther::count(),
-            'publishers' => publisher::count(),
-            'categories' => category::count(),
-            'books' => book::count(),
-            'students' => student::count(),
-            'issued_books' => book_issue::count(),
-        ]);
+        // 6 separate COUNT round-trips -> 1 query with sub-selects
+        $counts = DB::selectOne(
+            'select (select count(*) from authers) as authors, (select count(*) from publishers) as publishers, '
+            . '(select count(*) from categories) as categories, (select count(*) from books) as books, '
+            . '(select count(*) from students) as students, (select count(*) from book_issues) as issued_books'
+        );
+
+        return view('dashboard', array_map('intval', (array) $counts));
     }
 
     public function change_password_view()
