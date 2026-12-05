@@ -22,7 +22,8 @@ class ReportsController extends Controller
     {
         $request->validate(['date' => "required|date"]);
         return view('report.dateWise', [
-            'books' => book_issue::where('issue_date', $request->date)->latest()->get()
+            'books' => book_issue::with(['student', 'book'])
+                ->whereDate('issue_date', $request->date)->latest()->get()
         ]);
     }
 
@@ -35,14 +36,18 @@ class ReportsController extends Controller
     {
         $request->validate(['month' => "required|date"]);
         return view('report.monthWise', [
-            'books' => book_issue::where('issue_date', 'LIKE', '%' . $request->month . '%')->latest()->get(),
+            'books' => book_issue::with(['student', 'book'])
+                ->where('issue_date', 'LIKE', '%' . $request->month . '%')->latest()->get(),
         ]);
     }
 
     public function not_returned()
     {
         return view('report.notReturned',[
-            'books' => book_issue::latest()->get()
+            'books' => book_issue::with(['student', 'book'])
+                ->where('issue_status', 'N')
+                ->latest()
+                ->get(),
         ]);
     }
 }

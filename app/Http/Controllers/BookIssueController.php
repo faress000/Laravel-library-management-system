@@ -21,7 +21,7 @@ class BookIssueController extends Controller
     public function index()
     {
         return view('book.issueBooks', [
-            'books' => book_issue::Paginate(5)
+            'books' => book_issue::with(['student', 'book'])->latest()->paginate(5)
         ]);
     }
 
