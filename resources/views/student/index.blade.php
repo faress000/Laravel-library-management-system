@@ -33,11 +33,11 @@
                                     <td>{{ $student->phone }}</td>
                                     <td>{{ $student->email }}</td>
                                     <td class="view">
-                                        <button data-sid='{{ $student->id }}>'
+                                        <button data-sid='{{ $student->id }}'
                                             class="btn btn-primary view-btn">View</button>
                                     </td>
                                     <td class="edit">
-                                        <a href="{{ route('student.edit', $student) }}>" class="btn btn-success">Edit</a>
+                                        <a href="{{ route('student.edit', $student) }}" class="btn btn-success">Edit</a>
                                     </td>
                                     <td class="delete">
                                         <form action="{{ route('student.destroy', $student->id) }}" method="post"
@@ -73,14 +73,20 @@
         $(".view-btn").on("click", function() {
             var student_id = $(this).data("sid");
             $.ajax({
-                url: "http://127.0.0.1:8000/student/show/"+student_id,
+                url: "{{ url('/student/show') }}/" + encodeURIComponent(student_id),
                 type: "get",
                 success: function(student) {
-                    console.log(student);
-                    form ="<tr><td>Student Name :</td><td><b>"+student['name']+"</b></td></tr><tr><td>Address :</td><td><b>"+student['address']+"</b></td></tr><tr><td>Gender :</td><td><b>"+ student['gender']+ "</b></td></tr><tr><td>Class :</td><td><b>"+ student['class']+ "</b></td></tr><tr><td>Age :</td><td><b>"+ student['age']+ "</b></td></tr><tr><td>Phone :</td><td><b>"+ student['phone']+ "</b></td></tr><tr><td>Email :</td><td><b>"+ student['email']+ "</b></td></tr>";
-          console.log(form);
+                    // Build the rows with .text() so student data is never parsed as HTML (stored XSS fix)
+                    var fields = [['Student Name', 'name'], ['Address', 'address'], ['Gender', 'gender'],
+                        ['Class', 'class'], ['Age', 'age'], ['Phone', 'phone'], ['Email', 'email']];
+                    var table = $("#modal-form table").empty();
+                    fields.forEach(function(f) {
+                        $("<tr>")
+                            .append($("<td>").text(f[0] + " :"))
+                            .append($("<td>").append($("<b>").text(student[f[1]])))
+                            .appendTo(table);
+                    });
 
-                    $("#modal-form table").html(form);
                     $("#modal").show();
                 }
             });

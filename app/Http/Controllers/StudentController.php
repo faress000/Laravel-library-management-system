@@ -51,8 +51,10 @@ class StudentController extends Controller
      */
     public function show($id)
     {
-        $student = student::find($id)->first();
-        return $student;
+        // was find($id)->first(): returned the FIRST student of the table for any id
+        return response()->json(
+            student::select('id', 'name', 'address', 'gender', 'class', 'age', 'phone', 'email')->findOrFail($id)
+        );
     }
 
     /**
