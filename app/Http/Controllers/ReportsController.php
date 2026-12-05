@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\book;
 use App\Models\book_issue;
 use Illuminate\Http\Request;
+use Illuminate\Support\Carbon;
 
 class ReportsController extends Controller
 {
@@ -23,7 +24,10 @@ class ReportsController extends Controller
         $request->validate(['date' => "required|date"]);
         return view('report.dateWise', [
             'books' => book_issue::with(['student', 'book'])
-                ->whereDate('issue_date', $request->date)->latest()->get()
+                ->whereBetween('issue_date', [
+                    Carbon::parse($request->date)->startOfDay(),
+                    Carbon::parse($request->date)->endOfDay(),
+                ])->latest()->get()
         ]);
     }
 
@@ -34,10 +38,14 @@ class ReportsController extends Controller
 
     public function generate_month_wise_report(Request $request)
     {
-        $request->validate(['month' => "required|date"]);
+        $request->validate(['month' => "required|date_format:Y-m"]);
+        $month = Carbon::createFromFormat('Y-m', $request->month)->startOfMonth();
+
+        // A range (not LIKE '%..%' on a timestamp) can use the issue_date index.
         return view('report.monthWise', [
             'books' => book_issue::with(['student', 'book'])
-                ->where('issue_date', 'LIKE', '%' . $request->month . '%')->latest()->get(),
+                ->whereBetween('issue_date', [$month, $month->copy()->endOfMonth()])
+                ->latest()->get(),
         ]);
     }
 
