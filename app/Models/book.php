@@ -10,7 +10,7 @@ use Illuminate\Database\Eloquent\Relations\HasOne;
 class book extends Model
 {
     use HasFactory;
-    protected $guarded = [];
+    protected $fillable = ['name', 'category_id', 'auther_id', 'publisher_id', 'status'];
 
     /**
      * Get the auther that owns the book

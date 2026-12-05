@@ -9,7 +9,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 class book_issue extends Model
 {
     use HasFactory;
-    protected $guarded = [];
+    protected $fillable = ['student_id', 'book_id', 'issue_date', 'return_date', 'issue_status', 'return_day'];
 
     /**
      * Get the student that owns the book_issue

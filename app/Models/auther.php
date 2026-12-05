@@ -8,5 +8,5 @@ use Illuminate\Database\Eloquent\Model;
 class auther extends Model
 {
     use HasFactory;
-    protected $guarded=[];
+    protected $fillable = ['name'];
 }

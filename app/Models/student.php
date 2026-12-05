@@ -8,6 +8,6 @@ use Illuminate\Database\Eloquent\Model;
 class student extends Model
 {
     use HasFactory;
-    protected $guarded = [];
+    protected $fillable = ['name', 'address', 'gender', 'class', 'age', 'phone', 'email'];
 
 }
