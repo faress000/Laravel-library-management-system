@@ -1,0 +1,66 @@
+{
+    "label": "before",
+    "php": "8.4.27",
+    "iterations": 15,
+    "git": "44afbf0",
+    "pages": [
+        {
+            "page": "GET /dashboard",
+            "status": 200,
+            "queries": 6,
+            "median_ms": 3.18,
+            "p90_ms": 6.75,
+            "peak_mem_mb": 22,
+            "html_kb": 6.1
+        },
+        {
+            "page": "GET /books",
+            "status": 200,
+            "queries": 17,
+            "median_ms": 8.06,
+            "p90_ms": 8.4,
+            "peak_mem_mb": 22,
+            "html_kb": 14.6
+        },
+        {
+            "page": "GET /book_issue",
+            "status": 200,
+            "queries": 12,
+            "median_ms": 7.64,
+            "p90_ms": 14.68,
+            "peak_mem_mb": 22,
+            "html_kb": 15.3
+        },
+        {
+            "page": "GET /students",
+            "status": 200,
+            "queries": 2,
+            "median_ms": 4.01,
+            "p90_ms": 4.23,
+            "peak_mem_mb": 22,
+            "html_kb": 16.8
+        },
+        {
+            "page": "/reports/not-returned",
+            "error": "In 5dd52711da9eb257f57a0e9659467fef84ac6645.php line 30:\n                                                                                      \n  Allowed memory size of 134217728 bytes exhausted (tried to allocate 2097152 bytes)"
+        },
+        {
+            "page": "POST /reports/Date-Wise",
+            "status": 200,
+            "queries": 1,
+            "median_ms": 2.84,
+            "p90_ms": 3.07,
+            "peak_mem_mb": 22,
+            "html_kb": 5.3
+        },
+        {
+            "page": "POST /reports/monthly-Wise",
+            "status": 200,
+            "queries": 1027,
+            "median_ms": 330.22,
+            "p90_ms": 374.32,
+            "peak_mem_mb": 74,
+            "html_kb": 243
+        }
+    ]
+}

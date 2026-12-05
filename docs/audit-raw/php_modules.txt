@@ -1,0 +1,3 @@
+pdo_sqlite
+sqlite3
+PHP 8.4.27 (cli) (built: Oct 28 2026 18:54:26) (NTS)
