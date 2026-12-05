@@ -5,22 +5,43 @@ namespace App\Http\Controllers\auth;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
-use Symfony\Component\HttpFoundation\Request as HttpFoundationRequest;
+use Illuminate\Support\Facades\RateLimiter;
+use Illuminate\Support\Str;
 
 class LoginController extends Controller
 {
+    /** Max failed attempts per username+IP before a lock-out (laravel-owasp-security: sec-authentication-rate-limiting). */
+    private const MAX_ATTEMPTS = 5;
+    private const DECAY_SECONDS = 60;
+
     public function login(Request $request)
     {
         $request->validate([
-            'username' => "required",
-            'password' => "required",
+            'username' => "required|string",
+            'password' => "required|string",
         ]);
 
-        if (Auth::attempt(['username' => $request->username, 'password' => $request->password])) {
-            return redirect('/dashboard');
-        } else {
-            return redirect()->back()->withErrors(['username' => 'Invalid username or password']);
+        $key = Str::lower($request->input('username')) . '|' . $request->ip();
+
+        if (RateLimiter::tooManyAttempts($key, self::MAX_ATTEMPTS)) {
+            $seconds = RateLimiter::availableIn($key);
+
+            return redirect()->back()->withErrors([
+                'username' => "Too many login attempts. Please try again in {$seconds} seconds.",
+            ])->withInput($request->only('username'));
         }
+
+        if (Auth::attempt($request->only('username', 'password'))) {
+            RateLimiter::clear($key);
+            // Prevent session fixation (OWASP A07).
+            $request->session()->regenerate();
+
+            return redirect()->intended('/dashboard');
+        }
+
+        RateLimiter::hit($key, self::DECAY_SECONDS);
+
+        return redirect()->back()->withErrors(['username' => 'Invalid username or password'])->withInput($request->only('username'));
     }
 
     /**
@@ -38,24 +59,5 @@ class LoginController extends Controller
         $request->session()->regenerateToken();
 
         return redirect('/');
-    }
-
-    // change_password method
-    public function changePassword(Request $request)
-    {
-        $request->validate([
-            'c_password' => 'required',
-            'password' => 'required|confirmed',
-        ]);
-
-        $user = Auth::user();
-
-        if (password_verify($request->c_password, $user->password)) {
-            $user->password = bcrypt($request->password);
-            $user->save();
-            return redirect()->back()->with('success', 'Password changed successfully');
-        } else {
-            return redirect()->back()->withErrors(['c_password' => 'Old password is incorrect']);
-        }
     }
 }

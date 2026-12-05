@@ -11,6 +11,7 @@ use App\Models\publisher;
 use App\Models\student;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Hash;
 
 class dashboardController extends Controller
 {
@@ -35,13 +36,13 @@ class dashboardController extends Controller
     {
         $request->validate([
             'c_password' => 'required',
-            'password' => 'required|confirmed',
+            'password' => 'required|string|min:8|confirmed|different:c_password',
         ]);
 
         $user = Auth::user();
 
-        if (password_verify($request->c_password, $user->password)) {
-            $user->password = bcrypt($request->password);
+        if (Hash::check($request->c_password, $user->password)) {
+            $user->password = Hash::make($request->password);
             $user->save();
             return redirect()->route("dashboard")->with('success', 'Password changed successfully');
         } else {
