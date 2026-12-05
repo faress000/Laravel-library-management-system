@@ -24,10 +24,10 @@ class StorebookRequest extends FormRequest
     public function rules()
     {
         return [
-            'name' => 'required',
-            'category_id' => 'required',
-            'auther_id' => 'required',
-            'publisher_id' => 'required',
+            'name' => 'required|string|max:255',
+            'category_id' => 'required|integer|exists:categories,id',
+            'auther_id' => 'required|integer|exists:authers,id',
+            'publisher_id' => 'required|integer|exists:publishers,id',
         ];
     }
 }

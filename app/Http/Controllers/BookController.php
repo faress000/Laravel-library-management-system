@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\book;
+use App\Models\book_issue;
 use App\Http\Requests\StorebookRequest;
 use App\Http\Requests\UpdatebookRequest;
 use App\Models\auther;
@@ -78,7 +79,7 @@ class BookController extends Controller
      */
     public function update(UpdatebookRequest $request, $id)
     {
-        $book = book::find($id);
+        $book = book::findOrFail($id);
         $book->name = $request->name;
         $book->auther_id = $request->author_id;
         $book->category_id = $request->category_id;
@@ -95,7 +96,14 @@ class BookController extends Controller
      */
     public function destroy($id)
     {
-        book::find($id)->delete();
+        $book = book::findOrFail($id);
+
+        // book_issues.book_id is a foreign key: keep the loan history, refuse with a message
+        if (book_issue::where('book_id', $book->id)->exists()) {
+            return redirect()->route('books')->withErrors(['delete' => 'Cannot delete a book that has loan history.']);
+        }
+
+        $book->delete();
         return redirect()->route('books');
     }
 }

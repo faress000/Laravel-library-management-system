@@ -24,7 +24,7 @@ class StorecategoryRequest extends FormRequest
     public function rules()
     {
         return [
-            'name' => "required|unique:categories,name,except,id"
+            'name' => 'required|string|max:255|unique:categories,name'
         ];
     }
 }

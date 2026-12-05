@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\book;
 use App\Models\category;
 use App\Http\Requests\StorecategoryRequest;
 use App\Http\Requests\UpdatecategoryRequest;
@@ -65,7 +66,7 @@ class CategoryController extends Controller
      */
     public function update(UpdatecategoryRequest $request, $id)
     {
-        $category = category::find($id);
+        $category = category::findOrFail($id);
         $category->name = $request->name;
         $category->save();
 
@@ -79,7 +80,14 @@ class CategoryController extends Controller
      */
     public function destroy($id)
     {
-        category::find($id)->delete();
+        $category = category::findOrFail($id);
+
+        // books.category_id is a foreign key: refuse instead of a 500 / silent cascade delete
+        if (book::where('category_id', $category->id)->exists()) {
+            return redirect()->route('categories')->withErrors(['delete' => 'Cannot delete: books still reference this record.']);
+        }
+
+        $category->delete();
         return redirect()->route('categories');
     }
 }

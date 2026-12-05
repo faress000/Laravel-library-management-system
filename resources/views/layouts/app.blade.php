@@ -60,6 +60,9 @@
         </div>
     </div> <!-- /Menu Bar -->
 
+    @if ($errors->has('delete'))
+        <div class="container mt-3"><div class="alert alert-danger">{{ $errors->first('delete') }}</div></div>
+    @endif
     @yield('content')
 
     <!-- FOOTER -->

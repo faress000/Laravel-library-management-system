@@ -24,7 +24,7 @@ class StoreautherRequest extends FormRequest
     public function rules()
     {
         return [
-            'name' => 'required|unique:authers,name,except,id'
+            'name' => 'required|string|max:255|unique:authers,name'
         ];
     }
 }

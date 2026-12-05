@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\book;
 use App\Models\publisher;
 use App\Http\Requests\StorepublisherRequest;
 use App\Http\Requests\UpdatepublisherRequest;
@@ -64,7 +65,7 @@ class PublisherController extends Controller
      */
     public function update(UpdatepublisherRequest $request, $id)
     {
-        $publisher = publisher::find($id);
+        $publisher = publisher::findOrFail($id);
         $publisher->name = $request->name;
         $publisher->save();
 
@@ -78,7 +79,14 @@ class PublisherController extends Controller
      */
     public function destroy($id)
     {
-        publisher::find($id)->delete();
+        $publisher = publisher::findOrFail($id);
+
+        // books.publisher_id is a foreign key: refuse instead of a 500 / silent cascade delete
+        if (book::where('publisher_id', $publisher->id)->exists()) {
+            return redirect()->route('publishers')->withErrors(['delete' => 'Cannot delete: books still reference this record.']);
+        }
+
+        $publisher->delete();
         return redirect()->route('publishers');
     }
 }

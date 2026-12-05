@@ -3,6 +3,7 @@
 namespace App\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 class UpdatepublisherRequest extends FormRequest
 {
@@ -24,7 +25,7 @@ class UpdatepublisherRequest extends FormRequest
     public function rules()
     {
         return [
-            'name' => "required|unique:publishers,name,except,id"
+            'name' => ['required', 'string', 'max:255', Rule::unique('publishers', 'name')->ignore($this->route('id'))]
         ];
     }
 }

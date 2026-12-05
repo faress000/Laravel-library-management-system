@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\book;
 use App\Models\auther;
 use App\Http\Requests\StoreautherRequest;
 use App\Http\Requests\UpdateautherRequest;
@@ -64,7 +65,7 @@ class AutherController extends Controller
      */
     public function update(UpdateautherRequest $request, $id)
     {
-        $auther = auther::find($id);
+        $auther = auther::findOrFail($id);
         $auther->name = $request->name;
         $auther->save();
 
@@ -78,7 +79,14 @@ class AutherController extends Controller
      */
     public function destroy($id)
     {
-        auther::findorfail($id)->delete();
+        $auther = auther::findOrFail($id);
+
+        // books.auther_id is a foreign key: refuse instead of a 500 / silent cascade delete
+        if (book::where('auther_id', $auther->id)->exists()) {
+            return redirect()->route('authors')->withErrors(['delete' => 'Cannot delete: books still reference this record.']);
+        }
+
+        $auther->delete();
         return redirect()->route('authors');
     }
 }

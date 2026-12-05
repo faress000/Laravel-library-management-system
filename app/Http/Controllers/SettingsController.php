@@ -29,7 +29,7 @@ class SettingsController extends Controller
      */
     public function update(UpdatesettingsRequest $request)
     {
-        $setting = settings::latest()->first();
+        $setting = settings::latest()->firstOrFail();
         $setting->return_days = $request->return_days;
         $setting->fine = $request->fine;
         $setting->save();

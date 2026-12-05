@@ -24,13 +24,13 @@ class UpdatestudentRequest extends FormRequest
     public function rules()
     {
         return [
-            'name' => "required",
-            'address' => "required",
-            'gender' => "required",
-            'class' => "required",
-            'age' => "required",
-            'phone' => "required",
-            'email' => "required|email",
+            'name' => 'required|string|max:255',
+            'address' => 'required|string|max:255',
+            'gender' => 'required|in:male,female',
+            'class' => 'required|string|max:100',
+            'age' => 'required|integer|between:3,120',
+            'phone' => 'required|string|max:20',
+            'email' => 'required|email|max:255',
         ];
     }
 }

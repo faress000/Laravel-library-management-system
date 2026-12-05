@@ -3,6 +3,7 @@
 namespace App\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 class UpdateautherRequest extends FormRequest
 {
@@ -24,7 +25,7 @@ class UpdateautherRequest extends FormRequest
     public function rules()
     {
         return [
-            'name'=>'required|unique:authers,name,except,id'
+            'name' => ['required', 'string', 'max:255', Rule::unique('authers', 'name')->ignore($this->route('id'))]
         ];
     }
 }

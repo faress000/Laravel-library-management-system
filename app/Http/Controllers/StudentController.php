@@ -78,7 +78,7 @@ class StudentController extends Controller
      */
     public function update(UpdatestudentRequest $request, $id)
     {
-        $student = student::find($id);
+        $student = student::findOrFail($id);
         $student->name = $request->name;
         $student->address = $request->address;
         $student->gender = $request->gender;
@@ -99,7 +99,7 @@ class StudentController extends Controller
      */
     public function destroy($id)
     {
-        student::find($id)->delete();
+        student::findOrFail($id)->delete();
         return redirect()->route('students');
     }
 }

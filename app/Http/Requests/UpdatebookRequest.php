@@ -24,10 +24,10 @@ class UpdatebookRequest extends FormRequest
     public function rules()
     {
         return [
-            'name' => 'required',
-            'category_id' => 'required',
-            'author_id' => 'required',
-            'publisher_id' => 'required',
+            'name' => 'required|string|max:255',
+            'category_id' => 'required|integer|exists:categories,id',
+            'author_id' => 'required|integer|exists:authers,id', // form field is named author_id
+            'publisher_id' => 'required|integer|exists:publishers,id',
         ];
     }
 }
